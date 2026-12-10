@@ -222,3 +222,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+
+# --- ImmoScore ---
+# versionnees a l'atelier 3
+data/
+# sorties du pipeline
+models/
+# metriques produites
+reports/
