@@ -1,10 +1,14 @@
 """Etape 4 : RMSE et R2 sur train et sur test ; l'ecart des RMSE signale le surapprentissage."""
 import json
 import pickle
+import subprocess
 from pathlib import Path
 
+import mlflow
+import mlflow.sklearn
 import numpy as np
 import pandas as pd
+import yaml
 from sklearn.metrics import mean_squared_error, r2_score
 
 DOSSIER = Path("data/split")
@@ -35,6 +39,15 @@ def main():
     }
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(metriques, indent=2), encoding="utf-8")
+
+    params = yaml.safe_load(open("params.yaml", encoding="utf-8"))
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
+    with mlflow.start_run():
+        mlflow.log_params({**params["process"], **params["split"]})
+        mlflow.log_metrics(metriques)
+        mlflow.sklearn.log_model(modele, name="model")
+        mlflow.set_tag("git_commit", sha)  # la soudure avec le chapitre 2
+        mlflow.log_artifact("dvc.lock")
     for nom, valeur in metriques.items():
         print(f"{nom:<11}: {valeur:,.4f}")
 
