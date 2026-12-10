@@ -1,5 +1,5 @@
 process:
-  corr_threshold: 0.5   # garde les variables dont |corr(x, SalePrice)| depasse ce seuil
+  corr_threshold: 0.6   # garde les variables dont |corr(x, SalePrice)| depasse ce seuil
 
 split:
   test_size: 0.2

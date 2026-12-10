@@ -224,8 +224,8 @@ __marimo__/
 
 
 # --- ImmoScore ---
-# versionnees a l'atelier 3
-data/
+# donnees : seuls les .csv sont ignores, les pointeurs .dvc sont versionnes
+data/**/*.csv
 # sorties du pipeline
 models/
 # metriques produites
