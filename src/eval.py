@@ -46,7 +46,8 @@ def main():
         mlflow.log_params({**params["process"], **params["split"],
                            "model": params["train"]["model"], "train_seed": params["train"]["seed"]})
         mlflow.log_metrics(metriques)
-        mlflow.sklearn.log_model(modele, name="model")
+        mlflow.sklearn.log_model(modele, name="model",
+                                 registered_model_name="immoscore-price-estimator")
         mlflow.set_tag("git_commit", sha)  # la soudure avec le chapitre 2
         mlflow.log_artifact("dvc.lock")
     for nom, valeur in metriques.items():
