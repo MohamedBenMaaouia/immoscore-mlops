@@ -230,3 +230,8 @@ data/**/*.csv
 models/
 # metriques produites
 reports/
+
+# MLflow : magasins locaux, jamais versionnes
+mlruns/
+mlartifacts/
+mlflow.db
