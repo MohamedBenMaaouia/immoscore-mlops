@@ -9,3 +9,7 @@ split:
 train:
   model: regression_lineaire   # l'autre valeur : foret_aleatoire
   seed: 42                     # la foret en a besoin
+
+promotion:
+  rmse_max: 44000              # plafond absolu, issu de l'essai B (43 681)
+  ecart_train_test_max: 7000   # pas de memorisation, issu de l'essai B (6 838)
