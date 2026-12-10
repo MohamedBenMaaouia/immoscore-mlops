@@ -27,7 +27,8 @@ def main():
     DOSSIER.mkdir(parents=True, exist_ok=True)
     for nom, d in {"X_train": X_train, "X_test": X_test, "y_train": y_train, "y_test": y_test}.items():
         d.to_csv(DOSSIER / f"{nom}.csv", index=False)
-    print(f"train : {len(X_train)} lignes | test : {len(X_test)} lignes")
+    print(f"train : {len(X_train)} lignes | test : {len(X_test)} lignes "
+          f"(test_size {p['test_size']}, n_bins {p['n_bins']}, seed {p['seed']})")
 
 
 if __name__ == "__main__":
